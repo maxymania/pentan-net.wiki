@@ -22,6 +22,16 @@ Indentation:
 
 For indentation, use tabs. Use tabs on the beginning of the line only. Elsewhere, use spaces.
 
+Names:
+Names such as function names and type names are encouraged to use camelCase naming.
+Type names are generally encouraged to begin with an upper case letter.
+However, the Pentan-net codebase contains some types that begin with a lower case letter for example the `ppeBuffer` from the pentan-ppe library.
+Function names are encouraged to begin with a lower case character. All names, that are relevant to the linker, such as function and `extern` variables should begin with a component prefix.
+```c
+typedef ... IPV4_PacketInfo;
+```
+
+
 ### Coding Style guide/Advanced
 
 Layout matters:
