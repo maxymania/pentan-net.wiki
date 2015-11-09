@@ -15,3 +15,20 @@ typedef net_struct_begin{
 } net_struct_end XyzPacketHeader;
 ```
 
+### Endianess swapping
+
+On some platforms such as 386 or AMD64, the network byte order differs from the host byte order. Conversion takes place through the encBE*XX*() and decBE*XX*() macros. These are defined in the header `<ppe/endianess.h>`.
+```c
+#include <ppe/endianess.h>
+
+uint16_t network16;
+uint32_t network32;
+
+// Decode integers from network byte order ...
+uint16_t host16 = decBE16( network16 );
+uint32_t host32 = decBE32( network32 );
+
+// ... and encode them back!
+network16 = encBE16( host16 );
+network32 = encBE32( host32 );
+```
