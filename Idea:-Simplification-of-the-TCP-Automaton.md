@@ -30,3 +30,13 @@ When a ACK packet arrives, the socket state transists to the `ESTABLISHED`-state
 First, we will create a new socket, that is already in the `SYN_SENT`-state, and then, we will send a SYN packet.
 
 When a SYN+ACK packet arrives, the socket state transists to the `ESTABLISHED`-state, and we send an ACK packet.
+
+### Example: Active CLOSE
+
+First we will set the socket into the `ACTIVE_CLOSE`-state, and then, we will send a FIN packet. Additionally, we set the CLOSE_FIN- and CLOSE_ACK- fields of the socket to FALSE.
+
+Then, for each packet that comes in, we do:
+- If the packet has the ACK-flag being set, we set the CLOSE_ACK-field to true.
+- If the packet has the FIN-flag being set, we set the CLOSE_FIN-field to true.
+- If both, the CLOSE_FIN- and CLOSE_ACK- fields have been set to true, we end the loop and destroy the socket.
+
