@@ -15,3 +15,9 @@ int ppe_tcpPcb_input(
 ```
 
 However, in some events, the protocol requires two packets to be sent in sequence.
+
+### The possible solution
+
+Way 1: After calling the function with input, call it multiple times without input, in order to pull all packets, that have to be sent.
+
+Way 2: Create two seperate functions, one for pushing input, and one for pulling output.
