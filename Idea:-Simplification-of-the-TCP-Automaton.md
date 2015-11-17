@@ -22,3 +22,11 @@ In order to accept a connection, the Server has to do three steps: Allocate a so
 Lets say, a SYN packet arrives.
 
 Then I would simply create a new socket, that is already in the `SYN_RECEIVED`-state, and then respond with a SYN+ACK packet.
+
+When a ACK packet arrives, the socket state transists to the `ESTABLISHED`-state.
+
+### Example: Creating a connection to a server
+
+First, we will create a new socket, that is already in the `SYN_SENT`-state, and then, we will send a SYN packet.
+
+When a SYN+ACK packet arrives, the socket state transists to the `ESTABLISHED`-state, and we send an ACK packet.
