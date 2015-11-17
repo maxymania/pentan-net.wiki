@@ -1,0 +1,24 @@
+### Problem
+
+During the lifetime of a TCP connection the connection undergoes a series of state changes as seen in the following state chart:
+
+![TCP State Chart](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Tcp_state_diagram_fixed_new.svg/796px-Tcp_state_diagram_fixed_new.svg.png)
+
+Most TCP/IP stacks seem to implement this model closely. For example, lwIP implements these states directly.
+In order to accept a connection, the Server has to do three steps: Allocate a socket, call listen on it, and submit the SYN packet to the socket. The first two steps (creating and preparing the socket) are usually buffered: when you call `listen(fd,backlog)` the backlog parameter defines, how many sockets are created beforehand (usually 5). Well, while it works, it is not very efficient. Another problem is, that an implementation of the state automaton would be very opaque.
+
+### The possible solution
+
+- Dividing the state chart into 4 phases:
+ - creating a connection,
+ - accepting a connection,
+ - closing a connection
+ - getting a connection closed from abroad
+- Getting rid of unnecessary state changes
+ - The ritual creation of a socket in `CLOSED`-state in order to transform it into the `LISTEN`-state
+
+### Example: Accepting a client connection
+
+Lets say, a SYN packet arrives.
+
+Then I would simply create a new socket, that is already in the `SYN_RECEIVED`-state, and then respond with a SYN+ACK packet.
