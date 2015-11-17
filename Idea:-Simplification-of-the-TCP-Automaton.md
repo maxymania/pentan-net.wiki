@@ -37,6 +37,6 @@ First we will set the socket into the `ACTIVE_CLOSE`-state, and then, we will se
 
 Then, for each packet that comes in, we do:
 - If the packet has the ACK-flag being set, we set the CLOSE_ACK-field to true.
-- If the packet has the FIN-flag being set, we set the CLOSE_FIN-field to true.
+- If the packet has the FIN-flag being set, we set the CLOSE_FIN-field to true and send an ACK packet.
 - If both, the CLOSE_FIN- and CLOSE_ACK- fields have been set to true, we end the loop and destroy the socket.
 
