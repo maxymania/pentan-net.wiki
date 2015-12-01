@@ -21,3 +21,20 @@ However, in some events, the protocol requires two packets to be sent in sequenc
 Way 1: After calling the function with input, call it multiple times without input, in order to pull all packets, that have to be sent.
 
 Way 2: Create two seperate functions, one for pushing input, and one for pulling output.
+
+### Another, possibly better solution
+
+Doing the Job of implementing TCP, I face the potential problem, that I have to maintain queues of packets for incoming, and outgoing traffic, and each packet needs to have packet header informations (TCP_SegmentInfo) to be assigned.
+
+The possible solution is, to stuff the TCP_SegmentInfo, the packet buffer and linked list properties into one data structure.
+
+```c
+/* Conceptional code: */
+struct TCP_Segment;
+struct TCP_Segment {
+	struct TCP_Segment *next; /* The public queue. */
+	struct TCP_Segment *nextInternal; /* The internally used queue. */
+	TCP_SegmentInfo header;
+	ppeBuffer packet;
+};
+```
